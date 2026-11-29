@@ -69,7 +69,7 @@ const Page = () => {
       type: "success",
       description: "You have successfully logged in",
     })
-    setTimeout(() => router.push("create-post"), 1000)
+    setTimeout(() => router.push("/"), 1000)
   }
 
   return (
