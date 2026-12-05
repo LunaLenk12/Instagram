@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { supabaseClient } from "./supabase/client";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { formatDistanceToNowStrict } from "date-fns";
-import { Heart, MessageCircle } from "lucide-react";
+import { Heart, MessageCircle, Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { Grand_Hotel } from "next/font/google";
 
@@ -15,7 +15,7 @@ const grandHotel = Grand_Hotel({
 
 const Page = () => {
   const [posts, setPosts] = useState([]);
-  const [userId, setUserId] = useState(null);
+  const [currentUserId, setCurrentUserId] = useState(null);
   const supabase = supabaseClient();
   const router = useRouter();
 
@@ -31,10 +31,11 @@ const Page = () => {
   const getUser = async () => {
     const response = await supabase.auth.getUser();
     console.log(response, "yee");
-    setUserId(response.data);
+    setCurrentUserId(response.data.user.id);
   };
 
-  console.log(posts);
+
+
 
   useEffect(() => {
     getPosts();
@@ -44,19 +45,23 @@ const Page = () => {
   const redirectCommentPage = (postId) => {
     router.push(`/comment/${postId}`);
   };
+  
 
   const toggleLike = async (postId, likedUsers) => {
-    const userIds = likedUsers.map((user) => {
-      return user.userId;
-    });
+    const userIds = likedUsers.map((user) => {return user.userId;});
+    const isLiked = userIds.includes(currentUserId)
 
-    if (userIds.includes(userId)) {
-      await supabase.from("likes").delete().eq("userId", userId);
+    
+
+    if (isLiked) {
+     const response = await supabase.from("likes").delete().eq("userId", currentUserId);
     } else {
-      await supabase.from("likes").insert({
+      const response = await supabase.from("likes").insert({
         postId,
       });
     }
+    await getPosts()
+
   };
 
   return (
@@ -70,12 +75,23 @@ const Page = () => {
       }}
     >
       {/* Top bar */}
-      <div className="sticky top-0 z-10 flex h-14 items-center justify-center border-b border-neutral-200 bg-white shadow-md">
-        <span
-          className={`${grandHotel.className} bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] bg-clip-text pb-1 text-4xl leading-tight text-transparent`}
-        >
-          Instagram
-        </span>
+      <div className="sticky top-0 z-10 border-b border-neutral-200 bg-white shadow-md">
+        <div className="mx-auto flex w-full max-w-[470px] flex-col items-center gap-2 px-3 pb-3 pt-2">
+          <span
+            className={`${grandHotel.className} bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] bg-clip-text pb-1 text-4xl leading-tight text-transparent`}
+          >
+            Instagram
+          </span>
+
+          {/* Search button (visual only) */}
+          <button
+            type="button"
+            className="flex h-9 w-full items-center gap-2 rounded-lg bg-neutral-100 px-3 text-left text-sm text-neutral-500 transition hover:bg-neutral-200"
+          >
+            <Search className="h-4 w-4 shrink-0" />
+            <span className="truncate">Search</span>
+          </button>
+        </div>
       </div>
 
       {/* Feed */}
@@ -120,28 +136,33 @@ const Page = () => {
                 className="max-h-[585px] w-full bg-neutral-100 object-cover"
               />
 
-              {/* Comment icon + count */}
-              <div className="flex items-center gap-1.5 px-3 pb-1 pt-3">
-                <MessageCircle
-                  className="h-6 w-6 cursor-pointer text-neutral-900 transition hover:text-[#dc2743]"
-                  onClick={() => redirectCommentPage(post.id)}
-                />
-                <span className="text-sm font-semibold text-neutral-900">
-                  {post.comments[0].count}{" "}
-                  {post.comments[0].count === 1 ? "comment" : "comments"}
-                </span>
-              </div>
-              {/* {Like} */}
-              <div className="flex items-center gap-1.5 px-3 pb-1 pt-3">
-                <Heart
-                  className="h-6 w-6 cursor-pointer text-neutral-900 transition hover:text-[#dc2743]"
-                  onClick={() => toggleLike(post.id, post.likes)}
-                  fill={Object.values(post.likes).includes(userId) && "false"}
-                />
-                <span className="text-sm font-semibold text-neutral-900">
-                  {post.likes.length}{" "}
-                  {post.likes.length === 1 ? "like" : "likes"}
-                </span>
+              {/* Like + comment row */}
+              <div className="flex items-center gap-5 px-3 pb-1 pt-3">
+                {/* Like */}
+                <div className="flex items-center gap-1.5">
+                  <Heart
+                    className="h-6 w-6 cursor-pointer text-neutral-900 transition hover:text-[#dc2743]"
+                    onClick={() => toggleLike(post.id, post.likes)}
+                    fill={post.likes.some((user) => user.userId === currentUserId) ? "red" : "none"}
+                    strokeWidth={1.75}
+                  />
+                  <span className="text-sm font-semibold text-neutral-900">
+                    {post.likes.length}{" "}
+                    {post.likes.length === 1 ? "like" : "likes"}
+                  </span>
+                </div>
+
+                {/* Comment */}
+                <div className="flex items-center gap-1.5">
+                  <MessageCircle
+                    className="h-6 w-6 cursor-pointer text-neutral-900 transition hover:text-[#dc2743]"
+                    onClick={() => redirectCommentPage(post.id)}
+                  />
+                  <span className="text-sm font-semibold text-neutral-900">
+                    {post.comments[0].count}{" "}
+                    {post.comments[0].count === 1 ? "comment" : "comments"}
+                  </span>
+                </div>
               </div>
 
               {/* Caption */}
