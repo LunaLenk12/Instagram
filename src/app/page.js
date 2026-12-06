@@ -8,6 +8,7 @@ import { Heart, MessageCircle, Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { Grand_Hotel } from "next/font/google";
 
+
 const grandHotel = Grand_Hotel({
   weight: "400",
   subsets: ["latin"],
@@ -44,6 +45,9 @@ const Page = () => {
 
   const redirectCommentPage = (postId) => {
     router.push(`/comment/${postId}`);
+  };
+    const redirectSearch = () => {
+    router.push(`search`);
   };
   
 
@@ -85,6 +89,7 @@ const Page = () => {
 
           {/* Search button (visual only) */}
           <button
+            onClick={redirectSearch}
             type="button"
             className="flex h-9 w-full items-center gap-2 rounded-lg bg-neutral-100 px-3 text-left text-sm text-neutral-500 transition hover:bg-neutral-200"
           >
