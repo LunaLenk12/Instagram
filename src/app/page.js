@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { supabaseClient } from "./supabase/client";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { formatDistanceToNowStrict } from "date-fns";
-import { Heart, MessageCircle, Search } from "lucide-react";
+import { Heart, MessageCircle, Search, Plus } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { Grand_Hotel } from "next/font/google";
 
@@ -49,6 +49,9 @@ const Page = () => {
     const redirectSearch = () => {
     router.push(`search`);
   };
+  const redirectCreatePost = () => {
+    router.push(`create-post`)
+  }
   
 
   const toggleLike = async (postId, likedUsers) => {
@@ -80,14 +83,24 @@ const Page = () => {
     >
       {/* Top bar */}
       <div className="sticky top-0 z-10 border-b border-neutral-200 bg-white shadow-md">
-        <div className="mx-auto flex w-full max-w-[470px] flex-col items-center gap-2 px-3 pb-3 pt-2">
+        <div className="relative mx-auto flex w-full max-w-[470px] flex-col items-center gap-2 px-3 pb-3 pt-2">
+          {/* {createPost} */}
+          <button
+          onClick={redirectCreatePost}
+            type="button"
+            aria-label="New"
+            className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full text-neutral-900 transition hover:bg-neutral-100 hover:text-[#dc2743]"
+          >
+            <Plus className="h-6 w-6" />
+          </button>
+
           <span
             className={`${grandHotel.className} bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] bg-clip-text pb-1 text-4xl leading-tight text-transparent`}
           >
             Instagram
           </span>
 
-          {/* Search button (visual only) */}
+          {/* Search button */}
           <button
             onClick={redirectSearch}
             type="button"

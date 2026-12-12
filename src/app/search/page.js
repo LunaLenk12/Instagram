@@ -5,8 +5,9 @@ import { useEffect, useState } from "react";
 import { supabaseClient } from "../supabase/client";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useRouter } from "next/navigation";
-import { Search } from "lucide-react";
+import { Search, Undo2 } from "lucide-react";
 import { Grand_Hotel } from "next/font/google";
+
 
 const grandHotel = Grand_Hotel({
   weight: "400",
@@ -38,6 +39,7 @@ const Page = () => {
     router.push(`profile/${userId}`)
   }
 
+
   return (
     <div
       className="min-h-screen"
@@ -56,15 +58,24 @@ const Page = () => {
           >
             Instagram
           </span>
-
-          {/* Search input */}
+            
+          {/* Search input (full width, same size as before) */}
           <div className="relative w-full">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500" />
+            {/* Undo button (does nothing) */}
+            <button
+              type="button"
+              aria-label="Back"
+              className="absolute left-1.5 top-1/2 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-neutral-900 transition hover:bg-neutral-200 hover:text-[#dc2743]"
+            >
+              <Undo2 className="h-4 w-4" onClick={() => router.push("/")} />
+            </button>
+
+            <Search className="absolute left-10 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500" />
             <Input
               value={query}
               onChange={(e) => handleQuery(e)}
               placeholder="Search"
-              className="h-9 w-full rounded-lg border-0 bg-neutral-100 pl-9 text-sm shadow-none placeholder:text-neutral-500 focus-visible:ring-1 focus-visible:ring-[#dc2743]"
+              className="h-9 w-full rounded-lg border-0 bg-neutral-100 pl-16 text-sm shadow-none placeholder:text-neutral-500 focus-visible:ring-1 focus-visible:ring-[#dc2743]"
             />
           </div>
         </div>
