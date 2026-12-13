@@ -96,14 +96,7 @@ const Page = () => {
           </span>
 
           {/* Search button */}
-          <button
-            onClick={redirectSearch}
-            type="button"
-            className="flex h-9 w-full items-center gap-2 rounded-lg bg-neutral-100 px-3 text-left text-sm text-neutral-500 transition hover:bg-neutral-200"
-          >
-            <Search className="h-4 w-4 shrink-0" />
-            <span className="truncate">Search</span>
-          </button>
+  
         </div>
       </div>
 

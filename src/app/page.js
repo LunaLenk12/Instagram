@@ -31,10 +31,12 @@ const Page = () => {
 
   const getUser = async () => {
     const response = await supabase.auth.getUser();
-    console.log(response, "yee");
+    
+    
     setCurrentUserId(response.data.user.id);
   };
 
+console.log(posts)
 
 
 
@@ -51,6 +53,9 @@ const Page = () => {
   };
   const redirectCreatePost = () => {
     router.push(`create-post`)
+  }
+    const redirectProfile = (userId) => {
+    router.push(`profile/${userId}`)
   }
   
 
@@ -84,15 +89,7 @@ const Page = () => {
       {/* Top bar */}
       <div className="sticky top-0 z-10 border-b border-neutral-200 bg-white shadow-md">
         <div className="relative mx-auto flex w-full max-w-[470px] flex-col items-center gap-2 px-3 pb-3 pt-2">
-          {/* {createPost} */}
-          <button
-          onClick={redirectCreatePost}
-            type="button"
-            aria-label="New"
-            className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full text-neutral-900 transition hover:bg-neutral-100 hover:text-[#dc2743]"
-          >
-            <Plus className="h-6 w-6" />
-          </button>
+          
 
           <span
             className={`${grandHotel.className} bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] bg-clip-text pb-1 text-4xl leading-tight text-transparent`}
@@ -127,9 +124,9 @@ const Page = () => {
               >
                 <div className="rounded-full bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] p-[2px]">
                   <div className="rounded-full border-2 border-white">
-                    <Avatar className="h-8 w-8">
-                      <AvatarImage src={post.profile.profile_img} />
-                      <AvatarFallback className="text-xs uppercase">
+                    <Avatar onClick={() => redirectProfile(post.userId)} className="h-8 w-8">
+                      <AvatarImage  src={post.profile.profile_img} />
+                      <AvatarFallback   className="text-xs uppercase">
                         {post.profile.username.slice(0, 2)}
                       </AvatarFallback>
                     </Avatar>
