@@ -36,11 +36,11 @@ export const EditProfile = ({isOpen, handleDialog, username, bio,  currentUserId
           description: "Please Try Again"
         })
        }else {
+        handleDialog();
         toast.add({
           type:"success",
           description:"You have successfully changed your profile"
         })
-        handleDialog();
        }
    }
   
