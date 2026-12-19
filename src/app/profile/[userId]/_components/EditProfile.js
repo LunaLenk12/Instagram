@@ -7,6 +7,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
+import { toast } from "@/components/ui/toast"
 import { useState } from "react"
 
 export const EditProfile = ({isOpen, handleDialog, username, bio,  currentUserId   }) => {
@@ -27,8 +28,20 @@ export const EditProfile = ({isOpen, handleDialog, username, bio,  currentUserId
        const response = await supabase.from("profile").update({
         username: userInfo.username,
         bio: userInfo.bio
-       }).eq("id" , currentUserId)
-       console.log(response)
+       })
+       .eq("id" , currentUserId);
+       if (response.error) {
+        toast.add({
+          type:"error",
+          description: "Please Try Again"
+        })
+       }else {
+        toast.add({
+          type:"success",
+          description:"You have successfully changed your profile"
+        })
+        handleDialog();
+       }
    }
   
     return (
