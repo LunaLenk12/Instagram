@@ -36,10 +36,10 @@ const Page = () => {
     const response = await supabase.from("posts").select("*")
     setPost(response.data)
   }
-  console.log(setPost)
+
   const getCurrentUser = async () => {
-    const { data } = await supabase.auth.getUser();
-    setCurrentUserId(data.user?.id ?? null);
+    const response = await supabase.auth.getUser();
+    setCurrentUserId(response.data.user.id);
   };
  
   const getFollows = async () => {
@@ -146,6 +146,13 @@ const Page = () => {
             </div>
           </div>
 
+          {/* Bio */}
+          {userProfile?.bio && (
+            <div className="whitespace-pre-wrap break-words px-5 pb-4 text-sm text-neutral-900">
+              {userProfile.bio}
+            </div>
+          )}
+
           {/* Follow button */}
           {!isMe && (
             <div className="px-5 pb-4">
@@ -195,7 +202,7 @@ const Page = () => {
           </div>
         </div>  
       </div>
-      <EditProfile isOpen={isOpen} handleDialog={handleDialog} username={userProfile?.username} bio={userProfile?.bio}/>
+      <EditProfile isOpen={isOpen} handleDialog={handleDialog} username={userProfile?.username} bio={userProfile?.bio} currentUserId={currentUserId}/>
     </div>
   );
 };

@@ -30,13 +30,14 @@ export const EditProfile = ({isOpen, handleDialog, username, bio,  currentUserId
        }).eq("id" , currentUserId)
        console.log(response)
    }
+  
     return (
         <Dialog open={isOpen}>
   <DialogContent>
     <DialogHeader>
       <DialogTitle>Are you absolutely sure?</DialogTitle>
       <Input value={userInfo.username} onChange={(e) => handleUserInfo(e)} name="username"/>
-      <Input value={userInfo.biobio} onChange={(e) => handleUserInfo(e)} name="bio"/>
+      <Input value={userInfo.bio} onChange={(e) => handleUserInfo(e)} name="bio"/>
     </DialogHeader>
     <Button onClick={handleDialog}>Cancel</Button>
     <Button onClick={UpdateUserProfile}>Save</Button>
